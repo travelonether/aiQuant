@@ -1,0 +1,245 @@
+:root {
+  --bg: #0a0f1e;
+  --panel: #111a2e;
+  --panel-border: #233047;
+  --text: #e6ecf7;
+  --muted: #7688a8;
+  --accent: #4f9dff;
+  --positive: #28d7a1;
+  --negative: #ff6b81;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 80% -10%, #14203a 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand__mark {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, #4f9dff, #28d7a1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand__tag {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.controls input {
+  width: 120px;
+  padding: 10px 12px;
+  background: #0c1424;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.controls input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.controls button {
+  margin-left: auto;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #4f9dff, #28d7a1);
+  color: #04121f;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.05s ease, opacity 0.2s ease;
+}
+
+.controls button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.controls button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.banner {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.banner--error {
+  background: rgba(255, 107, 129, 0.12);
+  border: 1px solid var(--negative);
+  color: var(--negative);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #cbd6ea;
+}
+
+.panel--signal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.signal {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+}
+
+.signal--positive {
+  background: rgba(40, 215, 161, 0.1);
+  border-color: rgba(40, 215, 161, 0.5);
+}
+
+.signal--negative {
+  background: rgba(255, 107, 129, 0.1);
+  border-color: rgba(255, 107, 129, 0.5);
+}
+
+.signal__action {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.signal--positive .signal__action {
+  color: var(--positive);
+}
+
+.signal--negative .signal__action {
+  color: var(--negative);
+}
+
+.signal__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+}
+
+.metric__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+}
+
+.metric__value {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.metric__hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.metric--positive .metric__value {
+  color: var(--positive);
+}
+
+.metric--negative .metric__value {
+  color: var(--negative);
+}
+
+.app__footer {
+  margin-top: 34px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
